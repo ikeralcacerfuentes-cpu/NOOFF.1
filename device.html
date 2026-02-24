@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nooff — Dispositivo</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Nooff" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+  <link rel="icon" href="favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="container">
+    <header class="top">
+      <div class="brand">
+        <img src="icons/icon-192.png" class="brand-icon" alt="Nooff" />
+        <div>
+          <h1 class="title" id="deviceTitle">Dispositivo</h1>
+          <p class="muted" id="deviceSubtitle">—</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <a class="btn btn-ghost" href="app.html">← Volver</a>
+        <button class="btn btn-ghost" id="resetBtn" type="button">Reset demo</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="row space">
+        <div>
+          <h2 class="h2">Estado</h2>
+          <p class="muted" id="statusLine">—</p>
+          <div class="chips mt">
+            <span class="chip" id="chipModule">Módulo activo</span>
+            <span class="chip" id="chipNet">LTE-M / NB-IoT</span>
+            <span class="chip" id="chipBattery">Autonomía: 86%</span>
+          </div>
+        </div>
+
+        <div class="col actions">
+          <button class="btn btn-big" id="activateBtn" type="button">Activar recuperación</button>
+          <button class="btn btn-ghost" id="soundBtn" type="button" disabled>Activar sonido</button>
+          <button class="btn btn-ghost" id="stopSoundBtn" type="button" disabled>Parar sonido</button>
+          <button class="btn btn-ghost" id="recoveredBtn" type="button" disabled>Marcar como recuperado</button>
+        </div>
+      </div>
+
+      <div class="notice mt" id="privacyNotice">
+        <strong>Nooff</strong> no rastrea personas. Se activa solo en eventos de riesgo y registra lo mínimo.
+      </div>
+    </section>
+
+    <section class="card" id="trackingCard" style="display:none;">
+      <div class="row space">
+        <div>
+          <h2 class="h2">Seguimiento</h2>
+          <p class="muted small">Ubicación simulada mediante vídeo (demo). Overlay HUD para realismo.</p>
+        </div>
+        <span class="badge badge-live" id="liveBadge">LIVE</span>
+      </div>
+
+      <div class="video-wrap mt">
+        <video id="routeVideo" class="video" muted playsinline loop preload="auto">
+          <source src="assets/route.mp4" type="video/mp4" />
+        </video>
+
+        <div class="hud">
+          <div class="hud-top">
+            <span class="hud-pill" id="hudPing">Ping #—</span>
+            <span class="hud-pill" id="hudAcc">± — m</span>
+            <span class="hud-pill" id="hudSignal">Señal —/4</span>
+          </div>
+          <div class="hud-bottom">
+            <span class="hud-pill" id="hudMotion">Movimiento: —</span>
+            <span class="hud-pill" id="hudTamper">Manipulación: OK</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt space">
+        <div class="muted small" id="lastPulse">Último pulso: —</div>
+        <div class="muted small" id="dutyCycle">Duty cycling: ping cada 6 min (simulado)</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row space">
+        <div>
+          <h2 class="h2">Eventos</h2>
+          <p class="muted small">Timeline simulada (aparece progresivamente).</p>
+        </div>
+        <button class="btn btn-ghost" id="fastBtn" type="button">Acelerar demo</button>
+      </div>
+
+      <div id="eventsList" class="timeline mt"></div>
+      <p id="eventsEmpty" class="muted">Aún no hay eventos. Activa recuperación.</p>
+    </section>
+
+    <audio id="alarmAudio" preload="auto">
+      <source src="assets/alarm.mp3" type="audio/mpeg" />
+    </audio>
+
+    <footer class="footer muted">Nooff — PWA Prototype</footer>
+  </main>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js"));
+    }
+  </script>
+
+  <script src="demoData.js"></script>
+  <script src="device.js"></script>
+</body>
+</html>

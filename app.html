@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nooff — Mis dispositivos</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Nooff" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+  <link rel="icon" href="favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="container">
+    <header class="top">
+      <div class="brand">
+        <img src="icons/icon-192.png" class="brand-icon" alt="Nooff" />
+        <div>
+          <h1 class="title">Mis dispositivos</h1>
+          <p class="muted">Prototipo demo. Estados y eventos simulados.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <a class="btn btn-ghost" href="index.html">Inicio</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="row space">
+        <div>
+          <h2 class="h2">Cuenta</h2>
+          <p class="muted small">Registro / login simulado (para demo).</p>
+        </div>
+        <div class="row">
+          <button class="btn btn-ghost" id="fakeLoginBtn" type="button">Entrar como demo</button>
+          <button class="btn" id="resetBtn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="grid2 mt">
+        <label>
+          Nombre
+          <input id="nameInput" placeholder="Ej. Marta" />
+        </label>
+        <label>
+          Email
+          <input id="emailInput" placeholder="demo@nooff.app" />
+        </label>
+      </div>
+
+      <p class="muted small mt">
+        *No se envía nada a servidores. Solo cambia el texto para que parezca real.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="row space">
+        <div>
+          <h2 class="h2">Dispositivos</h2>
+          <p class="muted small">1 dispositivo preconfigurado para la historia.</p>
+        </div>
+        <button class="btn btn-ghost" id="seedBtn" type="button">Cargar demo</button>
+      </div>
+
+      <div id="devicesList" class="list mt"></div>
+      <p id="emptyState" class="muted">No hay dispositivos (pulsa “Cargar demo”).</p>
+    </section>
+
+    <footer class="footer muted">Nooff — PWA Prototype</footer>
+  </main>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js"));
+    }
+  </script>
+
+  <script src="demoData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

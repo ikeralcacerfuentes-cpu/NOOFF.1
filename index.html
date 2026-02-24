@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nooff</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B0F14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nooff" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="container">
+    <header class="top">
+      <div class="brand">
+        <img src="icons/icon-192.png" class="brand-icon" alt="Nooff" />
+        <div>
+          <h1 class="title">Nooff</h1>
+          <p class="muted">Demo instalable (PWA). Prototipo para storytelling en directo.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <a class="btn" href="app.html">Entrar</a>
+      </div>
+    </header>
+
+    <section class="card hero">
+      <div class="hero-left">
+        <h2 class="h2">Recuperación en la ventana crítica</h2>
+        <p class="muted">
+          En esta demo, la “ubicación” se simula con un vídeo de recorrido.
+          Al activar el sonido, se dispara una alarma (simulada).
+        </p>
+
+        <div class="chips">
+          <span class="chip">NO OFF</span>
+          <span class="chip">Movilidad</span>
+          <span class="chip">Accesibilidad</span>
+          <span class="chip">Inteligencia</span>
+        </div>
+
+        <div class="row mt">
+          <a class="btn" href="app.html">Ir a Mis dispositivos</a>
+          <button class="btn btn-ghost" id="resetBtn" type="button">Reset demo</button>
+        </div>
+
+        <p class="muted small mt">
+          *Prototipo estético (sin backend). Ideal para mostrar “cómo funcionaría”.
+        </p>
+      </div>
+
+      <div class="hero-right">
+        <div class="preview">
+          <div class="preview-top">
+            <span class="badge badge-ok">Módulo activo</span>
+            <span class="badge">LTE-M / NB-IoT</span>
+            <span class="badge">72–120h</span>
+          </div>
+
+          <div class="preview-body">
+            <div class="pulse"></div>
+            <div class="preview-lines">
+              <div class="line"><span class="dot"></span> Ping mínimo enviado</div>
+              <div class="line"><span class="dot"></span> Movimiento detectado</div>
+              <div class="line"><span class="dot"></span> Registro cifrado: OK</div>
+            </div>
+          </div>
+
+          <div class="preview-bottom">
+            <span class="muted small">No rastrea personas · Recupera dispositivos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 class="h3">Checklist de demo</h3>
+      <ul class="muted">
+        <li>Instala la app: iPhone (Safari) → Compartir → “Añadir a pantalla de inicio”.</li>
+        <li>Entra en “Mis dispositivos” → abre el dispositivo → activa recuperación.</li>
+        <li>Se muestra el vídeo del trayecto (route.mp4) y los eventos empiezan a aparecer.</li>
+        <li>Pulsa “Activar sonido” para simular alarma (alarm.mp3).</li>
+      </ul>
+    </section>
+
+    <footer class="footer muted">Nooff — PWA Prototype</footer>
+  </main>
+
+  <script>
+    // Register service worker
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js"));
+    }
+
+    // Reset demo
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem("nooff_demo_v1");
+      alert("Demo reseteada. Vuelve a entrar.");
+    });
+  </script>
+</body>
+</html>
